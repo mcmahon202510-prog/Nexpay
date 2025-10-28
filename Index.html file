@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>nexpay</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body, html {
+      height: 100%;
+      width: 100%;
+      background: navy;
+      color: white;
+    }
+
+    /* Login Page */
+    #login-page {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      background: navy;
+    }
+
+    #login-page h1 {
+      font-size: 2.5em;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    #login-page input {
+      width: 300px;
+      padding: 10px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 5px;
+      font-size: 1em;
+    }
+
+    #login-page button {
+      padding: 10px 20px;
+      background: white;
+      color: navy;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 1em;
+    }
+
+    /* Dashboard */
+    #dashboard {
+      display: none;
+      flex-direction: column;
+      height: 100vh;
+      background: navy;
+      padding: 20px;
+      position: relative;
+    }
+
+    #profile {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      width: 50px;
+      height: 50px;
+      background: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: navy;
+      font-weight: bold;
+    }
+
+    #profile-details {
+      display: none;
+      position: absolute;
+      top: 80px;
+      left: 20px;
+      background: white;
+      color: navy;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.5);
+      width: 250px;
+    }
+
+    #account-info {
+      background: blue;
+      padding: 20px;
+      border-radius: 10px;
+      text-align: center;
+      margin-bottom: 15px;
+    }
+
+    #account-info .account-name {
+      font-size: 1.1em;
+      font-weight: bold;
+    }
+
+    #account-info .account-number {
+      font-size: 1.3em;
+      font-weight: bold;
+    }
+
+    #account-info .balance {
+      font-size: 2em;
+      font-weight: bold;
+    }
+
+    #security-Hold {
+      color: #ff4c4c;
+      font-size: 0.9em;
+      margin-top: 5px;
+    }
+
+    /* Benefits and News Tab */
+    #benefits-tab {
+      margin-top: 10px;
+      padding: 15px;
+      background: blue;
+      border-radius: 10px;
+      color: white;
+      margin-bottom: 20px;
+    }
+
+    #benefits-tab h4 {
+      margin-bottom: 5px;
+      font-size: 1.1em;
+    }
+
+    #benefits-tab ul {
+      list-style-type: disc;
+      padding-left: 20px;
+    }
+
+    /* Action Buttons */
+    #action-buttons {
+      display: flex;
+      justify-content: space-around;
+      margin-bottom: 20px;
+    }
+
+    #action-buttons button {
+      padding: 10px 25px;
+      background: gray;
+      color: white;
+      border: none;
+      border-radius: 20px; /* curved ends */
+      cursor: not-allowed;
+      font-size: 1em;
+    }
+
+    /* Transaction History */
+    #transaction-history {
+      margin-bottom: 10px;
+    }
+
+    #transaction-history table {
+      width: 100%;
+      border-collapse: collapse;
+      color: white;
+    }
+
+    #transaction-history th, #transaction-history td {
+      padding: 10px;
+      text-align: left;
+      border-bottom: 1px solid white;
+    }
+
+    #show-more {
+      text-align: right;
+      margin-top: 10px;
+    }
+
+    #show-more button {
+      background: none;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    #money-flow {
+      background: white;
+      color: navy;
+      padding: 20px;
+      border-radius: 10px;
+      margin-bottom: 70px;
+    }
+
+    #money-flow select {
+      padding: 5px;
+      margin-bottom: 10px;
+    }
+
+    #bottom-nav {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      position: fixed;
+      bottom: 0;
+      width: 90%;
+      background: navy;
+      padding: 10px 0;
+    }
+
+    #bottom-nav button {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      border: none;
+      background: white;
+      color: navy;
+      cursor: pointer;
+    }
+
+    #bottom-nav .send-btn {
+      width: 80px;
+      height: 80px;
+    }
+
+    /* Cards Page */
+    #cards-page {
+      display: none;
+      flex-direction: column;
+      padding: 20px;
+      height: 100vh;
+      background: navy;
+    }
+
+    .card {
+      background: white;
+      color: navy;
+      padding: 20px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+
+    .active-status {
+      display: flex;
+      align-items: center;
+    }
+
+    .red-light {
+      width: 10px;
+      height: 10px;
+      background: red;
+      border-radius: 50%;
+      margin-right: 5px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Login Page -->
+  <div id="login-page">
+    <h1>nexpay</h1>
+    <input type="text" id="account-number" placeholder="Account Number">
+    <input type="password" id="password" placeholder="PIN">
+    <button onclick="login()">Login</button>
+  </div>
+
+  <!-- Dashboard -->
+  <div id="dashboard">
+    <div id="profile" onclick="toggleProfile()">👤</div>
+
+    <div id="profile-details">
+      <p><strong>Account Name:</strong> Albert Wellington</p>
+      <p><strong>Account Number:</strong> 5696220085</p>
+      <p><strong>Account Balance:</strong> $3041</p>
+      <p><strong>security hold Balance:</strong> -$3</p>
+      <p><strong>Card Status:</strong> Deactivated</p>
+      <button onclick="alert('Send ₦3,000 to MoniPoint MFB Account 5696220085 to clear security hold.')">Repay security hold</button>
+      <button onclick="logout()">Log Out</button>
+    </div>
+
+    <div id="account-info">
+      <div class="account-name">Albert Wellington</div>
+      <div class="account-number">5696220085</div>
+      <div class="balance">$3041</div>
+      <div id="security hold-balance">security hold Balance: -$3</div>
+    </div>
+
+    <!-- Benefits & News -->
+    <div id="benefits-tab">
+      <h4></h4>
+      <ul id="benefits-list"></ul>
+    </div>
+
+    <div id="action-buttons">
+      <button disabled>Send</button>
+      <button disabled>Bills</button>
+      <button disabled>Deposit</button>
+    </div>
+
+    <div id="transaction-history">
+      <h3>Transaction History</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Type</th>
+            <th>Amount</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>2025-10-20</td><td>🔴Debit</td><td>$500</td></tr>
+          <tr><td>2025-10-19</td><td>🔴Debit</td><td>$200</td></tr>
+          <tr><td>2025-10-18</td><td>🔴Debit</td><td>$500</td></tr>
+          <tr><td>2025-10-17</td><td>🔴Debit</td><td>$800</td></tr>
+        </tbody>
+      </table>
+      <div id="show-more">
+        <button onclick="alert('Send $3 security hold repayment to unlock full features.')">Show More</button>
+      </div>
+    </div>
+
+    <div id="money-flow">
+      <select onchange="updateMoneyFlow()">
+        <option value="weekly">Weekly</option>
+        <option value="monthly">Monthly</option>
+      </select>
+      <p>Money In: $1,000</p>
+      <p>Money Out: $3,500</p>
+    </div>
+
+    <div id="bottom-nav">
+      <button onclick="alert(' clear $3 security hold to access Pay')">Pay</button>
+      <button onclick="alert(' clear $3 security hold to access Bills')">Bills</button>
+      <button class="send-btn" onclick="alert(' clear $3 security hold to access Send')">Send</button>
+      <button onclick="showCardsPage()">Cards</button>
+      <button onclick="alert('Contact support@nexpay.com for help.')">Help</button>
+    </div>
+  </div>
+
+  <!-- Cards Page -->
+  <div id="cards-page">
+    <h2>Cards</h2>
+    <div class="card">
+      <p><strong>Card Name:</strong> Albert Wellington</p>
+      <p><strong>Card Number:</strong> 7141 5188 2612 9014</p>
+      <p><strong>CVC:</strong> 725</p>
+      <p><strong>Expiration:</strong> 08/27</p>
+      <div class="active-status">
+        <div class="red-light"></div>
+        <span>Deactivated</span>
+      </div>
+    </div>
+    <button onclick="backToDashboard()" style="padding:10px;border:none;border-radius:5px;background:white;color:navy;">Back</button>
+  </div>
+
+  <script>
+    function login() {
+      const acc = document.getElementById('account-number').value;
+      const pin = document.getElementById('password').value;
+      if (acc === '5696220085' && pin === '2468') {
+        document.getElementById('login-page').style.display = 'none';
+        document.getElementById('dashboard').style.display = 'flex';
+      } else {
+        alert('Incorrect details, please try again.');
+      }
+    }
+
+    function toggleProfile() {
+      const profile = document.getElementById('profile-details');
+      profile.style.display = profile.style.display === 'none' ? 'block' : 'none';
+    }
+
+    function logout() {
+      document.getElementById('dashboard').style.display = 'none';
+      document.getElementById('login-page').style.display = 'flex';
+      document.getElementById('profile-details').style.display = 'none';
+    }
+
+    function showCardsPage() {
+      document.getElementById('dashboard').style.display = 'none';
+      document.getElementById('cards-page').style.display = 'flex';
+    }
+
+    function backToDashboard() {
+      document.getElementById('cards-page').style.display = 'none';
+      document.getElementById('dashboard').style.display = 'flex';
+    }
+
+    function updateMoneyFlow() {
+      const select = document.querySelector('#money-flow select');
+      const moneyIn = select.value === 'weekly' ? '$1,000' : '$6,000';
+      const moneyOut = select.value === 'weekly' ? '$3,500' : '$5,000';
+      document.querySelector('#money-flow p:nth-child(2)').textContent = `Money In: ${moneyIn}`;
+      document.querySelector('#money-flow p:nth-child(3)').textContent = `Money Out: ${moneyOut}`;
+    }
+
+    // Random Benefits
+    const benefits = [
+      "nexpay introduces free transfers on weekends!",
+      "Earn cashback on every utility bill payment.",
+      "New: nexpay Business Portal launching soon!",
+      "Secure your account with Face ID – coming soon.",
+      "Enjoy instant card delivery nationwide.",
+      "security hold $3 is being used to keep the account secure and restricted  and clearing it will release full access to the remaining balance.."
+    ];
+
+    function showRandomBenefits() {
+      const list = document.getElementById('benefits-list');
+      list.innerHTML = `<li>${benefits[Math.floor(Math.random() * benefits.length)]}</li>`;
+    }
+    setInterval(showRandomBenefits, 5000);
+    showRandomBenefits();
+  </script>
+</body>
+</html>
